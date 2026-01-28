@@ -1,0 +1,112 @@
+# DONDE-ESTA-MI-NOVIO
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Niña Bonita 💖</title>
+    <style>
+        body {
+            background-color: #fff0f5; /* Rosa lavanda muy tierno */
+            font-family: 'Trebuchet MS', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.2);
+            border: 3px solid #ff69b4;
+            max-width: 400px;
+            width: 85%;
+            position: relative;
+        }
+
+        h1 { color: #ff1493; margin-bottom: 10px; font-size: 2rem; }
+        
+        /* Tulipanes Animados */
+        .tulip-box { font-size: 50px; margin: 20px 0; display: flex; justify-content: center; gap: 15px; }
+        .tulip { animation: sway 3s ease-in-out infinite; }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .btn-location {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-location:hover { background: #ff1493; transform: scale(1.05); }
+
+        #map-text {
+            margin-top: 20px;
+            color: #db7093;
+            font-style: italic;
+            font-size: 1.1rem;
+            display: none; /* Se activa al dar clic */
+        }
+
+        .heart-rain { position: fixed; top: -10%; font-size: 24px; animation: fall linear; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>¡Para mi Niña Bonita! 🌷</h1>
+        
+        <div class="tulip-box">
+            <span class="tulip">🌷</span>
+            <span class="tulip">🌷</span>
+            <span class="tulip">🌷</span>
+        </div>
+
+        <p>¿Quieres saber dónde estoy ahora mismo? 📍</p>
+        
+        <button class="btn-location" onclick="encontrarUbicacion()">Presiona aquí, mi amor ❤️</button>
+
+        <div id="map-text"></div>
+    </div>
+
+    <script>
+        function encontrarUbicacion() {
+            const display = document.getElementById('map-text');
+            display.style.display = 'block';
+            display.innerHTML = "Consultando satélites del amor... ✨🛰️";
+
+            setTimeout(() => {
+                display.innerHTML = "📍 <b>Ubicación encontrada:</b><br><br> Justo aquí, en el centro de mi corazón, pensando en lo mucho que te amo y en las ganas que tengo de abrazarte. No importa la distancia, siempre estoy contigo mi vida. 💖🌸";
+                lluviaCorazones();
+            }, 2000);
+        }
+
+        function lluviaCorazones() {
+            for(let i=0; i<50; i++) {
+                let heart = document.createElement('div');
+                heart.className = 'heart-rain';
+                heart.innerHTML = '💗';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
